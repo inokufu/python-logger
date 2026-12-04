@@ -1,6 +1,6 @@
 [project]
 name = "logger"
-version = "0.5.0"
+version = "0.6.0"
 description = "Python logger"
 authors = [
   { name = "Inokufu", email = "contact@inokufu.com" }
@@ -9,7 +9,7 @@ readme = "docs/README.md"
 requires-python = ">= 3.13"
 
 dependencies = [
-    "loguru>=0.7.3,<0.8.0",
+    "loguru>=0.7.3,<0.9.0",
 ]
 
 [tool.uv]
@@ -18,17 +18,17 @@ package = true
 
 [dependency-groups]
 dev = [
-    "diff-cover>=10.6.0,<11.0.0",
+    "diff-cover>=12.0.0,<13.0.0",
     "griffe-inherited-docstrings>=1.1.4,<2.0.0",
     "mkdocs>=1.6.1,<2.0.0",
-    "mkdocs-material>=9.7.7,<10.0.0",
-    "mkdocstrings-python>=2.0.9,<3.0.0",
-    "prek>=0.5.5,<0.6.0",
-    "pytest>=9.1.1,<10.0.0",
+    "mkdocs-material>=9.8.2,<10.0.0",
+    "mkdocstrings-python>=2.0.11,<3.0.0",
+    "prek>=0.6.0,<0.7.0",
+    "pytest>=9.2.0,<10.0.0",
     "pytest-cov>=7.1.0,<8.0.0",
-    "pytest-mock>=3.16.0,<4.0.0",
-    "ruff>=0.17.0,<0.18.0",
-    "ty>=0.0.86,<0.0.87",
+    "pytest-mock>=3.17.0,<4.0.0",
+    "ruff>=0.17.6,<0.18.0",
+    "ty>=1.1.0,<2.0.0",
 ]
 
 [tool.ruff]
@@ -65,11 +65,13 @@ lint.extend-unfixable = [
     "FBT", # Don't care about booleans as positional arguments in tests, e.g. via @pytest.mark.parametrize()
     "PLR2004", # Magic value used in comparison, ...
     "S311", # Standard pseudo-random generators are not suitable for cryptographic purposes
+    "S105", # Hardcoded secrets are dummy test fixtures...
+    "S106", # ...idem for secrets passed as arguments
 ]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "src"]
-addopts = ["--cov=src", "--cov-report=term", "--cov-report=xml"]
+addopts = ["--cov=src", "--cov-report=term-missing", "--cov-report=xml"]
 
 [tool.coverage.report]
 exclude_also = [
